@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Divan — диваны на заказ, каталог и цены</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Выберите модель, размер и ткань дивана и сразу узнайте цену.">
+<meta property="og:title" content="Neo Divan — диваны на заказ, каталог и цены">
+<meta property="og:description" content="Выберите модель, размер и ткань дивана и сразу узнайте цену.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef; --card:#fff; --ink:#2a2420; --muted:#6f655c; --line:#e8e1d6;
+  --acc:#8a5a3b; --acc-d:#6f4529; --soft:#f1e7dc; --green:#25d366;
+  --r:20px; --sh:0 12px 34px rgba(42,36,32,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.demo{background:#efe6f7;font-size:13px;color:#4b4472;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px}
+.logo{font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.soft{background:var(--soft);color:var(--acc-d)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d2b49b;outline-offset:2px}
+@media(max-width:820px){.links{display:none}.nav .btn.soft{margin-left:auto}}
+@media(max-width:480px){.nav .btn.soft{padding:10px 14px;font-size:14px}}
+
+.hero{padding:34px 0 50px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:16px}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-bottom:14px}
+.lead{font-size:18px;color:var(--muted);max-width:470px;margin-bottom:24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3.4}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;max-width:470px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.trust b{display:block;font-size:19px}
+.trust span{font-size:12.5px;color:var(--muted)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}h1{font-size:33px}.hero-img{order:-1;aspect-ratio:4/3}}
+
+section{padding:46px 0}
+h2{font-size:32px;letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.item .ph{aspect-ratio:4/3.3;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.item:hover .ph img{transform:scale(1.04)}
+.item .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item b{font-size:17px}
+.item small{color:var(--muted);font-size:13.5px}
+.item .pr{font-weight:800;font-size:18px;margin-top:auto;padding-top:6px}
+.item .btn{padding:10px 14px;font-size:14px}
+@media(max-width:960px){.cat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cat{grid-template-columns:1fr 1fr;gap:10px}.item .in{padding:10px 12px 12px}.item b{font-size:15px}.item .pr{font-size:15.5px}.item small{font-size:12px}}
+
+.calc{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lbl{font-weight:700;margin:4px 0 10px;display:flex;justify-content:space-between}
+.lbl span{color:var(--acc);font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;text-align:left;font-size:14.5px;background:#fff}
+.opt small{display:block;color:var(--muted);font-size:12.5px}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--acc);margin-bottom:18px}
+.sum{position:sticky;top:84px}
+.sum .pic{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:14px}
+.sum .pic img{width:100%;height:100%;object-fit:cover}
+.sum ul{list-style:none;font-size:14.5px;color:var(--muted);display:grid;gap:4px;margin-bottom:12px}
+.sum ul li b{color:var(--ink);font-weight:600}
+.total{font-size:30px;font-weight:800;margin-bottom:4px}
+.note{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.sum{position:static}}
+
+form{display:grid;gap:10px}
+input[type=text],input[type=tel]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.ok{display:none;margin-top:14px;background:#eefaf1;border:1px solid #bfe6c9;border-radius:14px;padding:14px;font-size:14.5px}
+.ok.show{display:block}
+.wa-chat{background:#e9e2d7;border-radius:12px;padding:10px;margin-top:10px}
+.wa-msg{background:#dcf8c6;border-radius:10px;padding:9px 11px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.steps b{display:block;font-size:22px;color:var(--acc)}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+
+footer{background:#2a2420;color:#d9cfc4;padding:34px 0;margin-top:30px;font-size:14.5px}
+footer .f{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-size:17px}
+footer small{display:block;margin-top:14px;color:#9d9186}
+.wa-fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--green);color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;box-shadow:0 8px 22px rgba(37,211,102,.4)}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar">Демо-версия сайта</div>
+<header><div class="wrap nav">
+  <div class="logo" id="logoName">Диваны</div>
+  <nav class="links"><a href="#cat">Каталог</a><a href="#calc">Расчёт</a><a href="#how">Как заказать</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn soft" href="#calc">Рассчитать цену</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker" id="kicker">Собственное производство в Астане</div>
+    <h1>Диваны на заказ под ваш размер и интерьер</h1>
+    <p class="lead">Выберите модель, размер и ткань — цена считается сразу. Заявка приходит мастеру в WhatsApp.</p>
+    <div class="cta"><a class="btn pri" href="#calc">Подобрать диван</a><a class="btn soft" href="#cat">Смотреть каталог</a></div>
+    <div class="trust"><div><b>от 14 дней</b><span>изготовление</span></div><div><b>40+ тканей</b><span>образцы на замере</span></div><div><b>1,5 года</b><span>гарантия</span></div></div>
+  </div>
+  <div class="hero-img"><img src="../img/sofa1.jpg" alt="Угловой диван в интерьере"></div>
+</div></section>
+
+<section id="cat"><div class="wrap">
+  <h2>Каталог моделей</h2>
+  <p class="sub">Любую модель сделаем в вашем размере и ткани.</p>
+  <div class="cat" id="catList"></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+  <h2>Расчёт цены онлайн</h2>
+  <p class="sub">Настройте диван — итоговая цена меняется сразу.</p>
+  <div class="calc">
+    <div class="box">
+      <div class="lbl">Модель</div>
+      <div class="opts" id="optModel"></div>
+      <div class="lbl">Длина <span id="lenOut">240 см</span></div>
+      <input type="range" id="len" min="160" max="360" step="10" value="240">
+      <div class="lbl">Ткань</div>
+      <div class="opts" id="optFab"></div>
+      <div class="lbl">Механизм</div>
+      <div class="opts" id="optMech"></div>
+    </div>
+    <div class="box sum">
+      <div class="pic"><img id="sumPic" src="../img/sofa1.jpg" alt=""></div>
+      <ul id="sumList"></ul>
+      <div class="total" id="total">0 ₸</div>
+      <div class="note">Примерная цена. Точную назовём после замера.</div>
+      <form id="form">
+        <input type="text" id="fName" placeholder="Ваше имя" required>
+        <input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__" required>
+        <button class="btn pri" type="submit">Отправить заявку в WhatsApp</button>
+      </form>
+      <div class="ok" id="ok">Заявка отправлена в WhatsApp <b id="okWho"></b>. Вот что получит мастер:
+        <div class="wa-chat"><div class="wa-msg" id="okMsg"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Как заказать</h2>
+  <p class="sub">Четыре простых шага.</p>
+  <div class="steps">
+    <div><b>1</b>Рассчитайте цену на сайте</div>
+    <div><b>2</b>Замер и образцы тканей бесплатно</div>
+    <div><b>3</b>Изготовление от 14 дней</div>
+    <div><b>4</b>Доставка и сборка</div>
+  </div>
+</div></section>
+
+<footer id="contacts"><div class="wrap">
+  <div class="f">
+    <div><b id="fName2">Диваны</b><div>Диваны и мягкая мебель на заказ</div></div>
+    <div id="fContacts"></div>
+  </div>
+  <small id="fDemo">Фото в примере сгенерированы ИИ. На готовом сайте будут ваши работы и ваши цены.</small>
+</div></footer>
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+var CONFIG = /*CONFIG_START*/{
+  name: "Neo Divan",
+  wa: "77779871698",
+  phone: "+7 777 987 16 98",
+  instagram: "@neo.divan.stol",
+  address: "ул. Кайым Мухамедханов, 6а",
+  rating: "4,6",
+  reviews: "58 оценок",
+  demo: true
+}/*CONFIG_END*/;
+
+// Модели дивана: базовая цена за 200 см и фото
+var MODELS = [
+  {id:0, name:"Угловой «Норд»",   desc:"Угловой, мягкие подушки", base:290000, img:"../img/sofa1.jpg"},
+  {id:1, name:"Прямой «Сканди»",  desc:"Трёхместный, на ножках",  base:190000, img:"../img/sofa2.jpg"},
+  {id:2, name:"«Велюр Классик»",  desc:"Круглые подлокотники",    base:240000, img:"../img/sofa3.jpg"},
+  {id:3, name:"«Честер Лофт»",    desc:"Стёжка, экокожа",         base:320000, img:"../img/sofa4.jpg"}
+];
+var FABRICS = [
+  {name:"Рогожка", desc:"практичная", k:1},
+  {name:"Велюр", desc:"мягкий, бархатистый", k:1.12},
+  {name:"Букле", desc:"модная фактура", k:1.18},
+  {name:"Экокожа", desc:"легко мыть", k:1.25}
+];
+var MECHS = [
+  {name:"Без механизма", desc:"для гостиной", add:0},
+  {name:"Еврокнижка", desc:"спальное место", add:35000},
+  {name:"Дельфин", desc:"для углового", add:45000},
+  {name:"Аккордеон", desc:"удобно спать", add:55000}
+];
+var state = {model:0, fab:0, mech:0};
+
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' ₸'; }
+function waLink(text){ return 'https://wa.me/' + CONFIG.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
+
+// Цена: база за 200 см + 900 ₸ за каждый см сверх, умножить на ткань, плюс механизм
+function price(){
+  var m = MODELS[state.model], len = +document.getElementById('len').value;
+  var p = m.base + (len - 200) * 900;
+  return Math.max(p, m.base * 0.8) * FABRICS[state.fab].k + MECHS[state.mech].add;
+}
+
+function renderOpts(id, list, key){
+  var box = document.getElementById(id);
+  box.innerHTML = list.map(function(o, i){
+    return '<button type="button" class="opt' + (state[key] === i ? ' on' : '') + '" data-i="' + i + '">' + o.name + '<small>' + o.desc + '</small></button>';
+  }).join('');
+  box.querySelectorAll('.opt').forEach(function(b){
+    b.onclick = function(){ state[key] = +b.dataset.i; renderAll(); };
+  });
+}
+
+function renderAll(){
+  renderOpts('optModel', MODELS, 'model');
+  renderOpts('optFab', FABRICS, 'fab');
+  renderOpts('optMech', MECHS, 'mech');
+  var m = MODELS[state.model], len = document.getElementById('len').value;
+  document.getElementById('lenOut').textContent = len + ' см';
+  document.getElementById('sumPic').src = m.img;
+  document.getElementById('sumList').innerHTML =
+    '<li>Модель: <b>' + m.name + '</b></li><li>Длина: <b>' + len + ' см</b></li>' +
+    '<li>Ткань: <b>' + FABRICS[state.fab].name + '</b></li><li>Механизм: <b>' + MECHS[state.mech].name + '</b></li>';
+  document.getElementById('total').textContent = fmt(price());
+}
+
+// Каталог
+document.getElementById('catList').innerHTML = MODELS.map(function(m){
+  return '<div class="item"><div class="ph"><img src="' + m.img + '" alt="' + m.name + '" loading="lazy"></div><div class="in"><b>' + m.name + '</b><small>' + m.desc + '</small><div class="pr">от ' + fmt(m.base) + '</div><button class="btn soft" data-m="' + m.id + '">Рассчитать</button></div></div>';
+}).join('');
+document.querySelectorAll('[data-m]').forEach(function(b){
+  b.onclick = function(){ state.model = +b.dataset.m; renderAll(); document.getElementById('calc').scrollIntoView(); };
+});
+document.getElementById('len').oninput = renderAll;
+
+// Заявка: собираем текст и открываем WhatsApp мастера
+document.getElementById('form').onsubmit = function(e){
+  e.preventDefault();
+  var m = MODELS[state.model];
+  var text = 'Здравствуйте! Заявка с сайта:\n' +
+    '• ' + m.name + ', ' + document.getElementById('len').value + ' см\n' +
+    '• Ткань: ' + FABRICS[state.fab].name + '\n' +
+    '• Механизм: ' + MECHS[state.mech].name + '\n' +
+    'Примерно: ' + fmt(price()) + '\n' +
+    'Имя: ' + document.getElementById('fName').value + '\n' +
+    'Телефон: ' + document.getElementById('fPhone').value;
+  document.getElementById('okWho').textContent = CONFIG.name;
+  document.getElementById('okMsg').textContent = text;
+  document.getElementById('ok').classList.add('show');
+  window.open(waLink(text), '_blank');
+};
+
+// Подстановка данных компании
+(function(){
+  document.getElementById('logoName').textContent = CONFIG.name;
+  document.getElementById('fName2').textContent = CONFIG.name;
+  document.getElementById('waFab').href = waLink('Здравствуйте! Хочу заказать диван');
+  if (CONFIG.rating) document.getElementById('kicker').textContent = '⭐ ' + CONFIG.rating + (CONFIG.reviews ? ' · ' + CONFIG.reviews : '') + ' в 2ГИС';
+  var c = '<div>' + CONFIG.phone + '</div>';
+  if (CONFIG.instagram) c += '<div>Instagram: ' + CONFIG.instagram + '</div>';
+  if (CONFIG.address) c += '<div>' + CONFIG.address + '</div>';
+  document.getElementById('fContacts').innerHTML = c;
+  if (CONFIG.demo) document.getElementById('demoBar').textContent = 'Демо-версия сайта для ' + CONFIG.name + '. Фото и цены — пример, подставим ваши.';
+  else document.getElementById('demoBar').style.display = 'none';
+  renderAll();
+})();
+</script>
+</body>
+</html>
